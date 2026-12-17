@@ -27,6 +27,7 @@ object MarketData {
             connection.requestMethod = "GET"
             connection.connectTimeout = 10000
             connection.readTimeout = 10000
+
             connection.setRequestProperty(
                 "User-Agent",
                 "ETH-Smart-Assistant/1.0"
@@ -38,7 +39,7 @@ object MarketData {
 
             val json = JSONObject(response)
 
-            if (json.optInt("status") != 200) {
+            if (json.optString("status") != "ok") {
                 throw Exception("HTX行情接口返回异常")
             }
 
